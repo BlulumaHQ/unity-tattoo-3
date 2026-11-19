@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -66,14 +65,6 @@ const Contact = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Contact Us | Unity Tattoo Vancouver</title>
-        <meta name="description" content="Get in touch with Unity Tattoo on Commercial Drive, Vancouver. Send us a message for questions, inquiries, or general information." />
-        <link rel="canonical" href="https://unity-tattoo-b.lovable.app/contact" />
-        <meta property="og:title" content="Contact Us | Unity Tattoo Vancouver" />
-        <meta property="og:description" content="Have a question? Reach out to Unity Tattoo on Commercial Drive, Vancouver." />
-        <meta property="og:type" content="website" />
-      </Helmet>
       <section className="py-24 md:py-32">
         <div className="container mx-auto px-4 max-w-3xl">
           <motion.h1

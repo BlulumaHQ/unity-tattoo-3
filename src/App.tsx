@@ -14,6 +14,7 @@ import Book from "./pages/Book";
 import Waiver from "./pages/Waiver";
 import GiftCard from "./pages/GiftCard";
 import NotFound from "./pages/NotFound";
+import RouteHead from "./components/RouteHead";
 
 const queryClient = new QueryClient();
 
@@ -34,6 +35,7 @@ const App = () => (
           <meta property="og:type" content="website" />
         </Helmet>
         <BrowserRouter>
+          <RouteHead />
           <Layout>
             <Routes>
               <Route path="/" element={<Index />} />

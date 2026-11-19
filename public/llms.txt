@@ -1,0 +1,32 @@
+# Unity Tattoo
+
+> Unity Tattoo is a tattoo shop at 1395 Commercial Drive in Vancouver, BC, tattooing East Vancouver since 2011. A collective of 8 artists covers every style — fine line, realism, black and grey, traditional, neo-traditional, neo-Japanese, illustrative and fully custom designs. Bookings are requested online.
+
+Every tattoo is custom: artists work closely with each client on the design, use premium inks and equipment, and follow strict sterilization protocols. Booking requests take under a minute (contact details, the tattoo idea and reference photos), and the shop replies within 2 business days.
+
+## Artists
+
+- [Heather Drew](https://www.unity-tattoo.com/artists/heather-drew): Realism
+- [Paige McGrath](https://www.unity-tattoo.com/artists/paige-mcgrath): Neo-traditional & non-traditional
+- [Bronson Ramos](https://www.unity-tattoo.com/artists/bronson-ramos): Cursed neo-traditional
+- [Jesse Kvarnstrom](https://www.unity-tattoo.com/artists/jesse-kvarnstrom): Neo-traditional & traditional
+- [Soodie Yang](https://www.unity-tattoo.com/artists/soodie-yang): Black and grey realism & fine line
+- [Brianne Thorne](https://www.unity-tattoo.com/artists/brianne-thorne): Neo-traditional & neo-Japanese
+- [Atisha Rainey](https://www.unity-tattoo.com/artists/atisha-rainey): Neo-traditional & illustrative
+- [Jordyn Bishop (Apprentice)](https://www.unity-tattoo.com/artists/jordyn-bishop): Neo-traditional
+
+## Key pages
+
+- [Home](https://www.unity-tattoo.com/)
+- [Book an Appointment](https://www.unity-tattoo.com/book): request a booking and upload reference photos.
+- [The Shop](https://www.unity-tattoo.com/the-shop)
+- [Aftercare](https://www.unity-tattoo.com/aftercare): how to care for a new tattoo.
+- [Gift Cards](https://www.unity-tattoo.com/gift-card)
+- [Contact](https://www.unity-tattoo.com/contact)
+
+## Contact
+
+- Address: 1395 Commercial Drive, Vancouver, BC, Canada
+- Phone: 604-423-3343
+- Email: unitytattoo@gmail.com
+- Instagram: https://www.instagram.com/unity_tattoo

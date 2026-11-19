@@ -1,16 +1,5 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
 User-agent: *
 Allow: /
+Disallow: /waiver
 
-Sitemap: https://unity-tattoo-b.lovable.app/sitemap.xml
+Sitemap: https://www.unity-tattoo.com/sitemap.xml

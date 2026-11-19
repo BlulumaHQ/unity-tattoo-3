@@ -1,0 +1,110 @@
+// Build-time pre-render: after `vite build`, write dist/<route>.html for every
+// indexable page with its own <title>, description, canonical, og:url, JSON-LD and
+// readable body text, so Google and AI crawlers see real content without running JS.
+// The SPA still boots on top (createRoot replaces #root). Netlify serves /the-shop → /the-shop.html.
+import fs from "node:fs";
+import path from "node:path";
+import type { Plugin, ResolvedConfig } from "vite";
+import { SEO_ROUTES, SHOP, SITE } from "../src/lib/seoRoutes";
+import { artists } from "../src/data/artists";
+
+const esc = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const setTag = (html: string, re: RegExp, tag: string) =>
+  re.test(html) ? html.replace(re, tag) : html.replace("</head>", `  ${tag}\n</head>`);
+
+const BUSINESS = {
+  "@type": "TattooParlor",
+  "@id": `${SITE}/#business`,
+  name: SHOP.name,
+  url: `${SITE}/`,
+  telephone: SHOP.phone,
+  email: SHOP.email,
+  foundingDate: String(SHOP.since),
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: SHOP.street,
+    addressLocality: SHOP.city,
+    addressRegion: SHOP.region,
+    addressCountry: SHOP.country,
+  },
+  sameAs: [SHOP.instagram],
+  image: `${SITE}/unity-tattoo-app-logo-3.png`,
+};
+
+const NAV = [
+  ["/", "Home"],
+  ["/the-shop", "The Shop"],
+  ["/book", "Book an Appointment"],
+  ["/aftercare", "Aftercare"],
+  ["/gift-card", "Gift Cards"],
+  ["/contact", "Contact"],
+];
+
+function bodyFor(route: string) {
+  const m = SEO_ROUTES[route];
+  const artistList = artists
+    .map((a) => `<li><a href="/artists/${a.slug}">${esc(a.name)}</a> — ${esc(a.specialty)}</li>`)
+    .join("");
+  return [
+    `<main>`,
+    `<h1>${esc(m.h1)}</h1>`,
+    `<p>${esc(m.body)}</p>`,
+    route === "/" ? `<h2>Our Artists</h2><ul>${artistList}</ul>` : "",
+    `<p>${esc(SHOP.name)} · ${esc(SHOP.street)}, ${esc(SHOP.city)}, ${esc(SHOP.region)} · ${esc(SHOP.phone)} · ${esc(SHOP.email)}</p>`,
+    `<nav>${NAV.map(([href, label]) => `<a href="${href}">${label}</a>`).join(" · ")}</nav>`,
+    `</main>`,
+  ].join("");
+}
+
+export default function prerenderPlugin(): Plugin {
+  let config: ResolvedConfig;
+  return {
+    name: "unity-prerender",
+    apply: "build",
+    configResolved(c) {
+      config = c;
+    },
+    closeBundle() {
+      const out = path.resolve(config.root, config.build.outDir);
+      const template = fs.readFileSync(path.join(out, "index.html"), "utf8");
+      let n = 0;
+      for (const [route, m] of Object.entries(SEO_ROUTES)) {
+        const url = `${SITE}${route === "/" ? "/" : route}`;
+        const t = esc(m.title);
+        const d = esc(m.description);
+        let html = template;
+        html = setTag(html, /<title>[\s\S]*?<\/title>/, `<title>${t}</title>`);
+        html = setTag(html, /<meta name="description"[^>]*>/, `<meta name="description" content="${d}" />`);
+        html = setTag(html, /<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${t}" />`);
+        html = setTag(html, /<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${d}" />`);
+        html = setTag(html, /<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${t}" />`);
+        html = setTag(html, /<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${d}" />`);
+        html = setTag(html, /<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${url}" />`);
+        html = setTag(html, /<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${url}" />`);
+        const graph: object[] = [BUSINESS];
+        if (route.startsWith("/artists/")) {
+          const a = artists.find((x) => route === `/artists/${x.slug}`);
+          if (a) graph.push({ "@type": "Person", name: a.name.replace(/\s*\(.*\)\s*$/, ""), jobTitle: "Tattoo Artist", description: a.bio, worksFor: { "@id": `${SITE}/#business` }, url });
+        }
+        const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+        html = html.replace("</head>", `    <script type="application/ld+json">${ld}</script>\n  </head>`);
+        html = html.replace(/<div id="root"><\/div>/, `<div id="root">${bodyFor(route)}</div>`);
+        const file = route === "/" ? "index.html" : `${route.slice(1)}.html`;
+        fs.mkdirSync(path.dirname(path.join(out, file)), { recursive: true });
+        fs.writeFileSync(path.join(out, file), html);
+        n++;
+      }
+      // Sitemap from the same route list, on the real domain.
+      const today = new Date().toISOString().slice(0, 10);
+      const urls = Object.keys(SEO_ROUTES)
+        .map((r) => `  <url><loc>${SITE}${r === "/" ? "/" : r}</loc><lastmod>${today}</lastmod></url>`)
+        .join("\n");
+      fs.writeFileSync(
+        path.join(out, "sitemap.xml"),
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+      );
+      console.log(`unity-prerender: wrote ${n} pages + sitemap.xml`);
+    },
+  };
+}
