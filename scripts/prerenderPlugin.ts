@@ -97,12 +97,26 @@ export default function prerenderPlugin(): Plugin {
       }
       // Sitemap from the same route list, on the real domain.
       const today = new Date().toISOString().slice(0, 10);
+      // Image sitemap entries: photos that appear on each page.
+      const shopImgs = ["/images/unity-tattoo-vancouver-storefront.webp", "/images/unity-tattoo-studio-vancouver-interior.webp"];
+      const imagesFor = (r: string): string[] => {
+        if (r === "/") return [...shopImgs, ...artists.map((a) => a.image)];
+        if (r === "/the-shop") return shopImgs;
+        if (r === "/artists") return artists.map((a) => a.image);
+        const a = artists.find((x) => r === `/artists/${x.slug}`);
+        return a ? [a.image, ...a.gallery] : [];
+      };
       const urls = Object.keys(SEO_ROUTES)
-        .map((r) => `  <url><loc>${SITE}${r === "/" ? "/" : r}</loc><lastmod>${today}</lastmod></url>`)
+        .map((r) => {
+          const imgs = [...new Set(imagesFor(r))]
+            .map((src) => `\n    <image:image><image:loc>${SITE}${src}</image:loc></image:image>`)
+            .join("");
+          return `  <url><loc>${SITE}${r === "/" ? "/" : r}</loc><lastmod>${today}</lastmod>${imgs}${imgs ? "\n  " : ""}</url>`;
+        })
         .join("\n");
       fs.writeFileSync(
         path.join(out, "sitemap.xml"),
-        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls}\n</urlset>\n`,
       );
       console.log(`unity-prerender: wrote ${n} pages + sitemap.xml`);
     },

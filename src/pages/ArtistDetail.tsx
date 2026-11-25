@@ -91,7 +91,7 @@ const ArtistDetail = () => {
                 >
                   <img
                     src={img}
-                    alt={`${artist.name} tattoo work ${index + 1}`}
+                    alt={`${artist.name} tattoo work ${index + 1}, Unity Tattoo Vancouver`}
                     className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
                     loading="lazy"
                   />
@@ -109,7 +109,7 @@ const ArtistDetail = () => {
         onClose={() => setLightboxOpen(false)}
         onNext={() => setLightboxIndex((prev) => (prev + 1) % artist.gallery.length)}
         onPrev={() => setLightboxIndex((prev) => (prev - 1 + artist.gallery.length) % artist.gallery.length)}
-        altPrefix={`${artist.name} work`}
+        altPrefix={`${artist.name} tattoo work, Unity Tattoo Vancouver,`}
       />
     </>
   );

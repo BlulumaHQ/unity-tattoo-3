@@ -36,7 +36,7 @@ const Artists = () => {
                   <div className="aspect-square">
                     <img
                       src={artist.image}
-                      alt={artist.name}
+                      alt={`${artist.name}, tattoo artist at Unity Tattoo in Vancouver`}
                       className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
                       loading="lazy"
                     />

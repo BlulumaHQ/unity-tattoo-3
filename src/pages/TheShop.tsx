@@ -5,7 +5,7 @@ const TheShop = () => {
   return (
     <>
       <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/images/shop-exterior.jpg')" }} />
+        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/images/unity-tattoo-vancouver-storefront.webp')" }} />
         <div className="absolute inset-0 bg-black/60" />
         <div className="relative z-10 text-center px-4">
           <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-4xl md:text-6xl font-serif text-white">
@@ -38,10 +38,10 @@ const TheShop = () => {
           </motion.h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-1">
             <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.4 }} className="aspect-video overflow-hidden">
-              <img src="/images/shop-exterior.jpg" alt="Unity Tattoo storefront" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" />
+              <img src="/images/unity-tattoo-vancouver-storefront.webp" alt="Unity Tattoo storefront in Vancouver" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" />
             </motion.div>
             <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0.1 }} className="aspect-video overflow-hidden">
-              <img src="/images/shop-interior.webp" alt="Unity Tattoo shop interior" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" />
+              <img src="/images/unity-tattoo-studio-vancouver-interior.webp" alt="Inside the Unity Tattoo studio in Vancouver" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" />
             </motion.div>
           </div>
         </div>

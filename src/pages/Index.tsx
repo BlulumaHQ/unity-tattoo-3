@@ -5,22 +5,22 @@ import { Star, ArrowRight, MapPin, Phone } from "lucide-react";
 import { artists } from "@/data/artists";
 
 const allRecentWorkImages = [
-  "/images/portfolio/tattoo-snake-bg.webp",
-  "/images/portfolio/tattoo-moon-woman.webp",
-  "/images/portfolio/tattoo-frog-samurai.webp",
-  "/images/portfolio/tattoo-eagle-snake.webp",
-  "/images/portfolio/tattoo-robot-helmet.webp",
-  "/images/portfolio/tattoo-strawberry-heart.webp",
-  "/images/portfolio/tattoo-cat-portrait.webp",
-  "/images/portfolio/tattoo-statue-realism.webp",
-  "/images/portfolio/tattoo-dotwork-mandala.jpg",
-  "/images/portfolio/tattoo-fineline-botanical.jpg",
-  "/images/portfolio/tattoo-fineline-portrait.jpg",
-  "/images/portfolio/tattoo-japanese-dragon.jpg",
-  "/images/portfolio/tattoo-neo-trad-skull-rose.jpg",
-  "/images/portfolio/tattoo-trad-eagle.jpg",
-  "/images/portfolio/tattoo-watercolor-bird.jpg",
-  "/images/portfolio/tattoo-wolf-realism.jpg",
+  "/images/portfolio/tattoo-snake-bg-vancouver.webp",
+  "/images/portfolio/tattoo-moon-woman-vancouver.webp",
+  "/images/portfolio/tattoo-frog-samurai-vancouver.webp",
+  "/images/portfolio/tattoo-eagle-snake-vancouver.webp",
+  "/images/portfolio/tattoo-robot-helmet-vancouver.webp",
+  "/images/portfolio/tattoo-strawberry-heart-vancouver.webp",
+  "/images/portfolio/tattoo-cat-portrait-vancouver.webp",
+  "/images/portfolio/tattoo-statue-realism-vancouver.webp",
+  "/images/portfolio/tattoo-dotwork-mandala-vancouver.webp",
+  "/images/portfolio/tattoo-fineline-botanical-vancouver.webp",
+  "/images/portfolio/tattoo-fineline-portrait-vancouver.webp",
+  "/images/portfolio/tattoo-japanese-dragon-vancouver.webp",
+  "/images/portfolio/tattoo-neo-trad-skull-rose-vancouver.webp",
+  "/images/portfolio/tattoo-trad-eagle-vancouver.webp",
+  "/images/portfolio/tattoo-watercolor-bird-vancouver.webp",
+  "/images/portfolio/tattoo-wolf-realism-vancouver.webp",
 ];
 
 function shuffleArray<T>(arr: T[]): T[] {
@@ -120,8 +120,8 @@ const Index = () => {
             className="absolute inset-0"
           >
             <img
-              src="/images/shop-exterior.jpg"
-              alt="Unity Tattoo shop"
+              src="/images/unity-tattoo-vancouver-storefront.webp"
+              alt="Unity Tattoo shop in Vancouver"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-black/20" />
@@ -260,7 +260,7 @@ const Index = () => {
                     <div className="aspect-[7/5]">
                       <img
                         src={artist.image}
-                        alt={artist.name}
+                        alt={`${artist.name}, tattoo artist at Unity Tattoo in Vancouver`}
                         className="w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
                         loading="lazy"
                       />
