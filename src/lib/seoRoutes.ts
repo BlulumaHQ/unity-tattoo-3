@@ -3,7 +3,7 @@
 // runtime by RouteHead, so both stay in sync. Keep free of "@/..." imports.
 import { artists } from "../data/artists";
 
-export const SITE = "https://www.unity-tattoo.com";
+export const SITE = "https://unity-tattoo.com";
 
 export const SHOP = {
   name: "Unity Tattoo",

@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /waiver
 
-Sitemap: https://www.unity-tattoo.com/sitemap.xml
+Sitemap: https://unity-tattoo.com/sitemap.xml
