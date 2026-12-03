@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Instagram, Facebook, FileSignature } from "lucide-react";
+import { Instagram, Facebook, FileSignature, ArrowUpRight } from "lucide-react";
 
 const ThreadsIcon = ({ size = 18 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
@@ -7,90 +7,121 @@ const ThreadsIcon = ({ size = 18 }: { size?: number }) => (
   </svg>
 );
 
-const artistsCol1 = ["Heather Drew", "Paige McGrath", "Bronson Ramos", "Jesse Kvarnstrom"];
-const artistsCol2 = ["Soodie Yang", "Brianne Thorne", "Atisha Rainey", "Jordyn Bishop"];
+const artists = [
+  ["Heather Drew", "heather-drew"], ["Paige McGrath", "paige-mcgrath"], ["Bronson Ramos", "bronson-ramos"], ["Jesse Kvarnstrom", "jesse-kvarnstrom"],
+  ["Soodie Yang", "soodie-yang"], ["Brianne Thorne", "brianne-thorne"], ["Atisha Rainey", "atisha-rainey"], ["Jordyn Bishop", "jordyn-bishop"],
+];
+
+const links = [
+  { label: "Home", path: "/" },
+  { label: "The Shop", path: "/the-shop" },
+  { label: "Aftercare", path: "/aftercare" },
+  { label: "Gift Cards", path: "/gift-card" },
+  { label: "Contact", path: "/contact" },
+];
+
+const label = "text-[10px] tracking-[0.3em] uppercase mb-5 block";
+const teal = "hsl(var(--brand-green-light))";
 
 const Footer = () => {
   return (
-    <footer style={{ backgroundColor: 'hsl(0 0% 5%)', color: 'hsl(0 0% 95%)' }}>
-      <div className="container mx-auto px-4 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-          <div className="flex flex-col items-center md:items-start gap-4">
-            <span className="text-xl tracking-[0.35em] uppercase font-serif text-white/90">Unity Tattoo</span>
-            <div className="text-white/50 text-sm text-center md:text-left space-y-1">
-              <p>1395 Commercial Drive</p>
-              <p>Vancouver, BC Canada</p>
-              <p>604-423-3343</p>
-              <a href="mailto:unitytattoo@gmail.com" className="hover:text-white transition-colors block">unitytattoo@gmail.com</a>
-            </div>
-            <div className="flex items-center gap-4 mt-2">
-              <a href="https://www.instagram.com/unity_tattoo/" target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-white transition-colors"><Instagram size={18} /></a>
-              <a href="https://www.facebook.com/unitytattoo" target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-white transition-colors"><Facebook size={18} /></a>
-              <a href="https://www.threads.com/@unitytattoovancouver" target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-white transition-colors"><ThreadsIcon size={17} /></a>
-            </div>
+    <footer className="relative overflow-hidden" style={{ backgroundColor: "hsl(0 0% 5%)", color: "hsl(0 0% 95%)" }}>
+      {/* Statement + CTA */}
+      <div className="container mx-auto px-6 pt-20 md:pt-28 pb-14 md:pb-20 border-b border-white/10">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10">
+          <div className="max-w-3xl">
+            <span className={label} style={{ color: teal, fontFamily: "var(--font-body)" }}>Commercial Drive · Since 2011</span>
+            <p className="text-4xl sm:text-5xl md:text-6xl leading-[1] text-white" style={{ fontFamily: "var(--font-heading)" }}>
+              Eight artists. Every style.<br className="hidden sm:block" />{" "}
+              <span className="italic" style={{ color: teal }}>One</span> shop on the Drive.
+            </p>
           </div>
-
-          <div className="flex flex-col items-center md:items-start gap-3">
-            <h4 className="text-xs tracking-[0.2em] uppercase font-semibold text-white/70 mb-2" style={{ fontFamily: 'var(--font-body)' }}>Quick Links</h4>
-            {[
-              { label: "Home", path: "/" },
-              { label: "The Shop", path: "/the-shop" },
-              { label: "Aftercare", path: "/aftercare" },
-              
-              { label: "Book Now", path: "/book" },
-              { label: "Contact", path: "/contact" },
-            ].map((link) => (
-              <Link key={link.path} to={link.path} className="text-sm text-white/40 hover:text-white transition-colors tracking-wide">
-                {link.label}
-              </Link>
-            ))}
+          <div className="flex flex-wrap gap-3">
+            <Link
+              to="/book"
+              className="inline-flex items-center gap-3 px-8 py-4 text-sm tracking-[0.15em] uppercase font-semibold text-white transition-all duration-300 hover:brightness-110 active:scale-[0.97]"
+              style={{ backgroundColor: "hsl(var(--brand-green))", fontFamily: "var(--font-body)" }}
+            >
+              Book a Tattoo <ArrowUpRight size={16} />
+            </Link>
             <Link
               to="/waiver"
-              className="inline-flex items-center gap-2 mt-3 px-4 py-2 rounded-md text-sm font-medium tracking-wide border transition-all duration-300 hover:scale-105"
-              style={{
-                color: 'hsl(197 85% 42%)',
-                borderColor: 'hsl(197 85% 42% / 0.4)',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = 'hsl(197 85% 42% / 0.1)';
-                e.currentTarget.style.borderColor = 'hsl(197 85% 42% / 0.7)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = 'transparent';
-                e.currentTarget.style.borderColor = 'hsl(197 85% 42% / 0.4)';
-              }}
+              className="inline-flex items-center gap-2 px-6 py-4 text-sm tracking-[0.15em] uppercase border border-white/25 text-white/80 hover:text-white hover:border-white transition-colors"
+              style={{ fontFamily: "var(--font-body)" }}
             >
-              <FileSignature size={14} />
-              Tattoo Waiver
+              <FileSignature size={15} /> Waiver
             </Link>
-          </div>
-
-          <div className="flex flex-col items-center md:items-start">
-            <h4 className="text-xs tracking-[0.2em] uppercase font-semibold text-white/70 mb-4" style={{ fontFamily: 'var(--font-body)' }}>Our Artists</h4>
-            <div className="grid grid-cols-2 gap-x-8 gap-y-2">
-              <div className="flex flex-col gap-2">
-                {artistsCol1.map((name) => (
-                  <Link key={name} to={`/artists/${name.toLowerCase().replace(/\s+/g, "-")}`} className="text-sm text-white/40 hover:text-white transition-colors tracking-wide whitespace-nowrap">
-                    {name}
-                  </Link>
-                ))}
-              </div>
-              <div className="flex flex-col gap-2">
-                {artistsCol2.map((name) => (
-                  <Link key={name} to={`/artists/${name.toLowerCase().replace(/\s+/g, "-")}`} className="text-sm text-white/40 hover:text-white transition-colors tracking-wide whitespace-nowrap">
-                    {name}
-                  </Link>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       </div>
 
-      <div className="border-t border-white/10 py-3">
-        <p className="text-center text-[11px] text-white/25 tracking-wide">
-          © 2026 Unity Tattoo | Web Design by{" "}
-          <a href="https://sonykundesign.com" target="_blank" rel="noopener noreferrer" className="hover:text-white/50 transition-colors">Sonykun Design</a>
+      {/* Columns */}
+      <div className="container mx-auto px-6 py-14 grid grid-cols-2 lg:grid-cols-12 gap-x-8 gap-y-12">
+        <div className="col-span-2 lg:col-span-4">
+          <span className={label} style={{ color: teal, fontFamily: "var(--font-body)" }}>Visit</span>
+          <a
+            href="https://www.google.com/maps?cid=15793699894234337136"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block text-lg text-white/90 hover:text-white leading-snug mb-4"
+          >
+            1395 Commercial Drive<br />Vancouver, BC V5L 3X6
+          </a>
+          <a href="tel:6044233343" className="block text-sm text-white/50 hover:text-white transition-colors mb-1">604-423-3343</a>
+          <a href="mailto:unitytattoo@gmail.com" className="block text-sm text-white/50 hover:text-white transition-colors">unitytattoo@gmail.com</a>
+        </div>
+
+        <div className="lg:col-span-2">
+          <span className={label} style={{ color: teal, fontFamily: "var(--font-body)" }}>Explore</span>
+          <div className="flex flex-col gap-2.5">
+            {links.map((l) => (
+              <Link key={l.path} to={l.path} className="text-sm text-white/50 hover:text-white transition-colors">{l.label}</Link>
+            ))}
+          </div>
+        </div>
+
+        <div className="col-span-2 lg:col-span-4 order-last lg:order-none">
+          <span className={label} style={{ color: teal, fontFamily: "var(--font-body)" }}>The Artists</span>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-2.5">
+            {artists.map(([name, slug]) => (
+              <Link key={slug} to={`/artists/${slug}`} className="group text-sm text-white/50 hover:text-white transition-colors whitespace-nowrap">
+                <span className="inline-block w-0 group-hover:w-3 overflow-hidden transition-all align-middle" style={{ color: teal }}>—</span>
+                {name}
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        <div className="lg:col-span-2">
+          <span className={label} style={{ color: teal, fontFamily: "var(--font-body)" }}>Follow</span>
+          <div className="flex flex-col gap-2.5">
+            <a href="https://www.instagram.com/unity_tattoo/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors"><Instagram size={15} /> Instagram</a>
+            <a href="https://www.facebook.com/unitytattoo" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors"><Facebook size={15} /> Facebook</a>
+            <a href="https://www.threads.com/@unitytattoovancouver" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors"><ThreadsIcon size={14} /> Threads</a>
+          </div>
+        </div>
+      </div>
+
+      {/* Oversized wordmark */}
+      <div aria-hidden="true" className="select-none pointer-events-none px-4 -mb-[0.18em]">
+        <p
+          className="text-center leading-none uppercase whitespace-nowrap"
+          style={{
+            fontFamily: "var(--font-heading)",
+            fontSize: "clamp(6rem, 33vw, 34rem)",
+            color: "transparent",
+            WebkitTextStroke: "1px hsl(0 0% 100% / 0.12)",
+            letterSpacing: "0.04em",
+          }}
+        >
+          Unity
+        </p>
+      </div>
+
+      <div className="relative border-t border-white/10 py-4 bg-[hsl(0_0%_5%)]">
+        <p className="text-center text-[11px] text-white/30 tracking-wide">
+          © {new Date().getFullYear()} Unity Tattoo | Web Design by{" "}
+          <a href="https://sonykundesign.com" target="_blank" rel="noopener noreferrer" className="hover:text-white/60 transition-colors">Sonykun Design</a>
         </p>
       </div>
     </footer>
