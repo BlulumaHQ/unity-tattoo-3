@@ -75,14 +75,14 @@ const HeroSlider = () => {
 
   return (
     <section
-      className="relative min-h-[100svh] grid grid-cols-1 lg:grid-cols-2 bg-foreground"
+      className="relative flex flex-col lg:grid lg:grid-cols-2 bg-foreground h-[calc(100svh-64px)] min-h-[580px] max-h-[900px] md:h-[calc(100svh-80px)] lg:min-h-[600px] lg:max-h-[1000px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       aria-roledescription="carousel"
       aria-label="Unity Tattoo artists"
     >
       {/* Text panel */}
-      <div className="relative z-10 flex flex-col justify-center px-6 sm:px-12 lg:px-16 xl:px-24 pt-10 pb-28 sm:py-36 lg:py-36 xl:py-40 bg-foreground text-background order-2 lg:order-1">
+      <div className="relative z-10 flex-1 flex flex-col justify-start lg:justify-center px-6 sm:px-12 lg:px-16 xl:px-24 pt-6 pb-16 sm:pt-12 sm:pb-24 lg:py-20 bg-foreground text-background order-2 lg:order-1">
         <AnimatePresence mode="wait">
           <motion.div
             key={s.key}
@@ -92,32 +92,32 @@ const HeroSlider = () => {
             transition={{ duration: 0.5 }}
           >
             <p
-              className="text-[10px] sm:text-xs tracking-[0.3em] uppercase text-background/50 mb-6"
+              className="text-[10px] sm:text-xs tracking-[0.3em] uppercase text-background/50 mb-3 lg:mb-6"
               style={{ fontFamily: "var(--font-body)" }}
             >
               {s.eyebrow}
             </p>
             {isShop ? (
-              <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl leading-[0.92] mb-6" style={{ fontFamily: "var(--font-heading)" }}>
+              <h1 className="leading-[0.95] mb-3 lg:mb-6" style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(2.4rem, min(5.2vw, 8.5vh), 5.75rem)" }}>
                 {s.title}
               </h1>
             ) : (
-              <h2 className="text-5xl sm:text-6xl md:text-7xl xl:text-8xl leading-[0.9] mb-6" style={{ fontFamily: "var(--font-heading)" }}>
+              <h2 className="leading-[0.92] mb-3 lg:mb-6" style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(2.6rem, min(6.2vw, 10vh), 7rem)" }}>
                 {s.title}
               </h2>
             )}
             <p
-              className="flex items-center gap-2 text-sm tracking-wide mb-10"
+              className="flex items-center gap-2 text-sm tracking-wide mb-6 lg:mb-10"
               style={{ fontFamily: "var(--font-body)", color: isShop ? undefined : "hsl(var(--brand-green-light))" }}
             >
               {isShop && <MapPin size={14} className="text-background/50" />}
               <span className={isShop ? "text-background/50" : ""}>{s.sub}</span>
             </p>
 
-            <div className="flex flex-wrap items-center gap-6">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
               <Link
                 to={s.primary.to}
-                className="inline-flex items-center gap-3 bg-background text-foreground px-8 sm:px-10 py-5 text-sm tracking-[0.15em] uppercase font-semibold transition-all duration-300 hover:bg-background/90 active:scale-[0.97] shadow-2xl"
+                className="inline-flex items-center gap-3 bg-background text-foreground px-6 sm:px-10 py-4 lg:py-5 text-xs sm:text-sm tracking-[0.15em] uppercase font-semibold transition-all duration-300 hover:bg-background/90 active:scale-[0.97] shadow-2xl"
                 style={{ fontFamily: "var(--font-body)" }}
               >
                 {s.primary.label}
@@ -137,7 +137,7 @@ const HeroSlider = () => {
         </AnimatePresence>
 
         {/* Artist tabs + progress */}
-        <div className="absolute left-6 right-6 sm:left-12 lg:left-16 xl:left-24 bottom-8 sm:bottom-10">
+        <div className="absolute left-6 right-6 sm:left-12 sm:right-12 lg:left-16 lg:right-16 xl:left-24 xl:right-24 bottom-6 sm:bottom-10">
           <div className="flex gap-1 mb-3">
             {slides.map((sl, i) => (
               <button
@@ -177,7 +177,7 @@ const HeroSlider = () => {
       </div>
 
       {/* Image panel */}
-      <div className="relative min-h-[55vh] lg:min-h-0 order-1 lg:order-2 overflow-hidden bg-black">
+      <div className="relative h-[50%] sm:h-[52%] shrink-0 lg:h-auto order-1 lg:order-2 overflow-hidden bg-black">
         <AnimatePresence initial={false}>
           <motion.img
             key={s.key}
@@ -194,7 +194,7 @@ const HeroSlider = () => {
         <div className="absolute inset-0 bg-black/15 pointer-events-none" />
         {!isShop && (
           <span
-            className="absolute bottom-4 right-4 text-[10px] tracking-[0.25em] uppercase text-white/80 bg-black/40 px-3 py-1.5 backdrop-blur-sm"
+            className="absolute bottom-3 left-4 lg:left-auto lg:bottom-4 lg:right-4 text-[10px] tracking-[0.25em] uppercase text-white/80 bg-black/40 px-3 py-1.5 backdrop-blur-sm"
             style={{ fontFamily: "var(--font-body)" }}
           >
             Work by {s.title}
