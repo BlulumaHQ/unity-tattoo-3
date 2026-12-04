@@ -24,13 +24,14 @@ const artistSlides: Array<[string, string, string, string, string]> = [
   ["soodie", "Soodie Yang", "Soodie", "Black & grey realism · fine line", "soodie-yang"],
   ["brianne", "Brianne Thorne", "Brianne", "Neo-traditional & neo-Japanese", "brianne-thorne"],
   ["atisha", "Atisha Rainey", "Atisha", "Neo-traditional & illustrative", "atisha-rainey"],
-  ["jordyn", "Jordyn Bishop", "Jordyn", "Apprentice · Neo-traditional", "jordyn-bishop"],
+  ["seth", "Seth Zuiev", "Seth", "Neo-traditional", "seth-zuiev"],
+  ["jordyn", "Jordyn Bishop", "Jordyn", "Junior Artist · Neo-traditional", "jordyn-bishop"],
 ];
 
 const slides: Slide[] = [
   {
     key: "shop",
-    eyebrow: "8 experienced artists on Commercial Drive. Every style, done well.",
+    eyebrow: "9 experienced artists on Commercial Drive. Every style, done well.",
     title: "Tattooing Vancouver Since 2011",
     sub: "1395 Commercial Drive · Vancouver, BC",
     image: "/images/unity-tattoo-vancouver-storefront.webp",
@@ -40,7 +41,7 @@ const slides: Slide[] = [
   },
   ...artistSlides.map(([key, name, first, style, slug], i) => ({
     key,
-    eyebrow: `Artist ${String(i + 1).padStart(2, "0")} / 08`,
+    eyebrow: `Artist ${String(i + 1).padStart(2, "0")} / ${String(artistSlides.length).padStart(2, "0")}`,
     title: name,
     sub: style,
     image: `/images/hero/unity-tattoo-${key}-hero-vancouver.webp`,

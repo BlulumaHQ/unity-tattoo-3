@@ -9,7 +9,7 @@ const ThreadsIcon = ({ size = 18 }: { size?: number }) => (
 
 const artists = [
   ["Heather Drew", "heather-drew"], ["Paige McGrath", "paige-mcgrath"], ["Bronson Ramos", "bronson-ramos"], ["Jesse Kvarnstrom", "jesse-kvarnstrom"],
-  ["Soodie Yang", "soodie-yang"], ["Brianne Thorne", "brianne-thorne"], ["Atisha Rainey", "atisha-rainey"], ["Jordyn Bishop", "jordyn-bishop"],
+  ["Soodie Yang", "soodie-yang"], ["Brianne Thorne", "brianne-thorne"], ["Atisha Rainey", "atisha-rainey"], ["Seth Zuiev", "seth-zuiev"], ["Jordyn Bishop", "jordyn-bishop"],
 ];
 
 const links = [

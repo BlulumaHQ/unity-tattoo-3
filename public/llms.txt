@@ -1,6 +1,6 @@
 # Unity Tattoo
 
-> Unity Tattoo is a tattoo shop at 1395 Commercial Drive in Vancouver, BC, tattooing East Vancouver since 2011. A collective of 8 artists covers every style — fine line, realism, black and grey, traditional, neo-traditional, neo-Japanese, illustrative and fully custom designs. Bookings are requested online.
+> Unity Tattoo is a tattoo shop at 1395 Commercial Drive in Vancouver, BC, tattooing East Vancouver since 2011. A collective of 9 artists covers every style — fine line, realism, black and grey, traditional, neo-traditional, neo-Japanese, illustrative and fully custom designs. Bookings are requested online.
 
 Every tattoo is custom: artists work closely with each client on the design, use premium inks and equipment, and follow strict sterilization protocols. Booking requests take under a minute (contact details, the tattoo idea and reference photos), and the shop replies within 2 business days.
 
@@ -13,7 +13,8 @@ Every tattoo is custom: artists work closely with each client on the design, use
 - [Soodie Yang](https://unity-tattoo.com/artists/soodie-yang): Black and grey realism & fine line
 - [Brianne Thorne](https://unity-tattoo.com/artists/brianne-thorne): Neo-traditional & neo-Japanese
 - [Atisha Rainey](https://unity-tattoo.com/artists/atisha-rainey): Neo-traditional & illustrative
-- [Jordyn Bishop (Apprentice)](https://unity-tattoo.com/artists/jordyn-bishop): Neo-traditional
+- [Seth Zuiev](https://unity-tattoo.com/artists/seth-zuiev): Neo-traditional
+- [Jordyn Bishop](https://unity-tattoo.com/artists/jordyn-bishop): Neo-traditional (junior artist)
 
 ## Key pages
 

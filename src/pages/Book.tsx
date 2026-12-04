@@ -73,6 +73,7 @@ const Book = () => {
     "soodie-yang": "Soodie Yang",
     "brianne-thorne": "Brianne Thorne",
     "atisha-rainey": "Atisha Rainey",
+    "seth-zuiev": "Seth Zuiev",
     "jordyn-bishop": "Jordyn Bishop",
   };
 

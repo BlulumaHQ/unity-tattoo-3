@@ -18,7 +18,7 @@ const ENDPOINT = "https://uzdjwpkgldzhnoxjeyrw.supabase.co/functions/v1/submit-w
 const ARTISTS = [
   "Atisha Rainey", "Brianne Thorne", "Bronson Ramos", "Heather Drew",
   "Jack Marmion", "Jay Skeleton", "Jesse Kvarnstrom", "Jordyn Bishop",
-  "Paige McGrath", "Soodie Yang",
+  "Paige McGrath", "Seth Zuiev", "Soodie Yang",
 ];
 
 const TERMS = [
