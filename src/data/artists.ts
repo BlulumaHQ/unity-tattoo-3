@@ -246,7 +246,6 @@ export const artists: Artist[] = [
       "/images/portfolio/jordyn-tattoo-vancouver-09.webp",
       "/images/portfolio/jordyn-tattoo-vancouver-10.webp",
       "/images/portfolio/jordyn-tattoo-vancouver-11.webp",
-      "/images/portfolio/jordyn-tattoo-vancouver-12.webp",
     ],
   },
 ];
