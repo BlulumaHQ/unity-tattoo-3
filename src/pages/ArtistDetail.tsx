@@ -45,17 +45,19 @@ const ArtistDetail = () => {
           {artist.specialty}
           {artist.isGuest && " · Guest Artist"}
         </motion.p>
-        {artist.bio && (
-          <motion.p
+        {artist.bio.length > 0 && (
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.25 }}
-            className="text-muted-foreground max-w-xl mx-auto leading-relaxed mb-10 px-4"
+            className="text-muted-foreground max-w-xl mx-auto leading-relaxed mb-10 px-4 space-y-4"
           >
-            {artist.bio}
-          </motion.p>
+            {artist.bio.map((para, i) => (
+              <p key={i}>{para}</p>
+            ))}
+          </motion.div>
         )}
-        {!artist.bio && (
+        {artist.bio.length === 0 && (
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

@@ -2,7 +2,10 @@ export interface Artist {
   name: string;
   slug: string;
   specialty: string;
-  bio: string;
+  /** Full intro, one string per paragraph (rendered on the page and in the prerendered HTML). */
+  bio: string[];
+  /** Meta description for /artists/<slug> (≤150 chars, name + style + Vancouver). */
+  metaDescription: string;
   image: string;
   gallery: string[];
   isGuest?: boolean;
@@ -15,7 +18,12 @@ export const artists: Artist[] = [
     name: "Heather Drew",
     slug: "heather-drew",
     specialty: "Realism",
-    bio: "Heather specializes in realism. Her work ranges from refined micro tattoos, life-like animal and pet portraits, to subjects with just the right dose of the strange and disturbing.",
+    bio: [
+      "Heather Drew is a realism tattoo artist at Unity Tattoo on Commercial Drive in Vancouver. Her work covers a wide range: refined micro tattoos, life-like animal and pet portraits, and subjects with just the right dose of the strange and disturbing.",
+      "Realism tattoos depend on careful shading, smooth gradients and accurate proportions, so Heather plans each piece around its size and placement to keep the detail clear as it heals. Whether you want a tiny keepsake of your dog or something unsettling and beautiful, she will turn your reference photo or idea into a custom design.",
+      "To book with Heather, use the booking form and choose her name, or call the shop at (604) 423-3343.",
+    ],
+    metaDescription: "Heather Drew, realism tattoo artist at Unity Tattoo in Vancouver: micro tattoos, life-like pet portraits and darker subjects. See her work and book.",
     image: "/images/heather-tattoo-artist-vancouver-feature.webp",
     gallery: [
       "/images/portfolio/heather-tattoo-vancouver-01.webp",
@@ -36,7 +44,12 @@ export const artists: Artist[] = [
     name: "Paige McGrath",
     slug: "paige-mcgrath",
     specialty: "Neo-traditional & non-traditional",
-    bio: "Paige specializes in neo-traditional and non-traditional styles, with a particular fondness for bright poppy colors and high-contrast designs. When she's not tattooing, Paige draws inspiration by immersing herself in books, or exploring the world outside.",
+    bio: [
+      "Paige McGrath tattoos neo-traditional and non-traditional work at Unity Tattoo in Vancouver, with a particular fondness for bright, poppy colours and high-contrast designs.",
+      "Neo-traditional keeps the bold outlines and strong readability of classic tattooing, then adds richer colour and more detailed subjects. Paige also welcomes ideas that don't fit one fixed style, so clients can bring something personal and build a custom piece with her. When she's not tattooing, Paige draws inspiration from books and from exploring the world outside.",
+      "To book with Paige, use the booking form and choose her name, or call the shop at (604) 423-3343.",
+    ],
+    metaDescription: "Paige McGrath, neo-traditional tattoo artist at Unity Tattoo in Vancouver: bright, poppy colour and high-contrast designs. See her work and book.",
     image: "/images/paige-tattoo-artist-vancouver.webp",
     gallery: [
       "/images/portfolio/paige-tattoo-vancouver-01.webp",
@@ -57,7 +70,12 @@ export const artists: Artist[] = [
     name: "Bronson Ramos",
     slug: "bronson-ramos",
     specialty: "Cursed neo-traditional",
-    bio: "Bronson's tattoo art style is best described as cursed neotraditional, with bold lines, bright colour schemes, and a grotesque take on pop culture characters. Due to his traditional apprenticeship however, he's more than comfortable to do black and grey, traditional americana, or any number of tattoo styles.",
+    bio: [
+      "Bronson Ramos describes his style as cursed neo-traditional: bold lines, bright colour schemes and a grotesque take on pop culture characters. If your idea is a familiar character made weird, creepy or funny, Bronson is the artist for it at Unity Tattoo in Vancouver.",
+      "Because he trained through a traditional apprenticeship, Bronson is just as comfortable with black and grey, traditional Americana and many other tattoo styles. Every design is drawn custom for the client and built to read clearly for years.",
+      "To book with Bronson, use the booking form and choose his name, or call the shop at (604) 423-3343.",
+    ],
+    metaDescription: "Bronson Ramos, cursed neo-traditional tattoo artist at Unity Tattoo in Vancouver: bold, grotesque pop culture characters. See his work and book.",
     image: "/images/bronson-tattoo-artist-vancouver.webp",
     gallery: [
       "/images/portfolio/bronson-tattoo-vancouver-01.webp",
@@ -78,7 +96,12 @@ export const artists: Artist[] = [
     name: "Jesse Kvarnstrom",
     slug: "jesse-kvarnstrom",
     specialty: "Neo-traditional & traditional",
-    bio: "Jesse Kvarnstrom is a tattoo artist whose work blends elements of traditional and new school tattoo styles. Drawing inspiration from American traditional, neo-traditional, and new school influences, he brings a unique twist to each design.",
+    bio: [
+      "Jesse Kvarnstrom is a tattoo artist at Unity Tattoo in Vancouver whose work blends traditional and new school styles. He draws on American traditional, neo-traditional and new school influences and brings his own twist to each design.",
+      "That mix means bold, readable linework from the traditional side, combined with the exaggerated shapes, colour and personality of new school. It suits clients who want a classic-feeling tattoo with more character and fun than a standard flash piece.",
+      "To book with Jesse, use the booking form and choose his name, or call the shop at (604) 423-3343.",
+    ],
+    metaDescription: "Jesse Kvarnstrom, traditional, neo-traditional and new school tattoo artist at Unity Tattoo in Vancouver. Bold linework with character. Book now.",
     image: "/images/jesse-tattoo-artist-vancouver.webp",
     gallery: [
       "/images/portfolio/jesse-tattoo-vancouver-13.webp",
@@ -99,7 +122,12 @@ export const artists: Artist[] = [
     name: "Soodie Yang",
     slug: "soodie-yang",
     specialty: "Black and grey realism & fine line",
-    bio: "Rooted in Black and Grey Realism, Soodie is inspired by classical statues and the beauty of the human form, which she translates to detailed, realistic tattoos.",
+    bio: [
+      "Soodie Yang is a black and grey realism and fine line tattoo artist at Unity Tattoo in Vancouver. Her work is inspired by classical statues and the beauty of the human form, which she translates into detailed, realistic tattoos.",
+      "Black and grey realism uses soft shading in one ink tone to build depth and lifelike texture, while fine line work keeps designs delicate and precise. Soodie is a strong choice for statue-inspired pieces, figures, portraits and elegant designs with a timeless feel.",
+      "To book with Soodie, use the booking form and choose her name, or call the shop at (604) 423-3343.",
+    ],
+    metaDescription: "Soodie Yang, black and grey realism and fine line tattoo artist at Unity Tattoo in Vancouver, inspired by classical statues. See her work and book.",
     image: "/images/soodie-tattoo-artist-vancouver.webp",
     gallery: [
       "/images/portfolio/soodie-tattoo-vancouver-01.webp",
@@ -120,7 +148,12 @@ export const artists: Artist[] = [
     name: "Brianne Thorne",
     slug: "brianne-thorne",
     specialty: "Neo-traditional & neo-Japanese",
-    bio: "Brianne is a multi-style tattoo artist with a special interest in illustrative neo-traditional and neo-Japanese design. With 8 years of experience in the trade, she is best known for her full colour anime and pop culture tattoos.",
+    bio: [
+      "Brianne Thorne is a multi-style tattoo artist at Unity Tattoo in Vancouver, with a special interest in illustrative neo-traditional and neo-Japanese design. With 8 years of experience in the trade, she is best known for her full colour anime and pop culture tattoos.",
+      "If you want a favourite anime character, a game or film reference, or a bold neo-Japanese piece with strong colour, Brianne can design it to fit your body and last.",
+      "To book with Brianne, use the booking form and choose her name, or call the shop at (604) 423-3343.",
+    ],
+    metaDescription: "Brianne Thorne, neo-traditional and neo-Japanese tattoo artist at Unity Tattoo in Vancouver, known for full colour anime tattoos. View work and book.",
     image: "/images/brianne-tattoo-artist-vancouver.webp",
     gallery: [
       "/images/portfolio/brianne-tattoo-vancouver-01.webp",
@@ -141,7 +174,12 @@ export const artists: Artist[] = [
     name: "Atisha Rainey",
     slug: "atisha-rainey",
     specialty: "Neo-traditional & illustrative",
-    bio: "Atisha is known for her strong illustrative skill set, which features a blend of various styles. She enjoys incorporating Art Nouveau influences, adding an elegant and flowing aesthetic to her designs, while using gothic elements to create stark, contrasting visuals.",
+    bio: [
+      "Atisha Rainey is an illustrative tattoo artist at Unity Tattoo in Vancouver, known for a strong illustrative skill set that blends several styles. She brings in Art Nouveau influences for an elegant, flowing look, and gothic elements for stark, contrasting visuals.",
+      "The result is tattoos that feel like a piece from an illustrated book: graceful frames and curves around darker, dramatic subjects. Atisha is a great fit for ornamental, decorative and gothic designs drawn custom from your idea.",
+      "To book with Atisha, use the booking form and choose her name, or call the shop at (604) 423-3343.",
+    ],
+    metaDescription: "Atisha Rainey, illustrative tattoo artist at Unity Tattoo in Vancouver blending Art Nouveau and gothic styles. See her work and book a custom tattoo.",
     image: "/images/atisha-tattoo-artist-vancouver.webp",
     gallery: [
       "/images/portfolio/atisha-tattoo-vancouver-00.webp",
@@ -162,7 +200,12 @@ export const artists: Artist[] = [
     name: "Jordyn Bishop (Apprentice)",
     slug: "jordyn-bishop",
     specialty: "Neo-traditional",
-    bio: "Jordyn is a tattoo apprentice with a focus on neo-traditional design and all things whimsical and fantasy-inspired. She is particularly fond of creating illustrative, character-driven work with feminine elements and bold yet soft colour palettes.",
+    bio: [
+      "Jordyn Bishop is a tattoo apprentice at Unity Tattoo in Vancouver, focused on neo-traditional design and all things whimsical and fantasy-inspired. She is especially fond of illustrative, character-driven work with feminine elements and bold yet soft colour palettes.",
+      "Apprentices train under the shop's experienced artists, so every tattoo follows the same hygiene standards and design care as the rest of the team. Jordyn is a good choice for fairies, magical creatures, cute characters and other playful fantasy pieces.",
+      "To book with Jordyn, use the booking form and choose her name, or call the shop at (604) 423-3343.",
+    ],
+    metaDescription: "Jordyn Bishop, neo-traditional tattoo apprentice at Unity Tattoo in Vancouver: whimsical, fantasy and character-driven designs. See her work, book.",
     image: "/images/jordyn-tattoo-artist-vancouver-feature.webp",
     gallery: [
       "/images/portfolio/jordyn-tattoo-vancouver-01.webp",

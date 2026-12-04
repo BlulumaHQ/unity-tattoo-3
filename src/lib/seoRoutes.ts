@@ -2,6 +2,7 @@
 // Used at build time by scripts/prerenderPlugin.ts (static HTML per route) and at
 // runtime by RouteHead, so both stay in sync. Keep free of "@/..." imports.
 import { artists } from "../data/artists";
+import { AFTERCARE_STEPS, AFTERCARE_TIPS } from "../data/aftercare";
 
 export const SITE = "https://unity-tattoo.com";
 
@@ -17,7 +18,17 @@ export const SHOP = {
   since: 2011,
 };
 
-export type RouteMeta = { title: string; description: string; h1: string; body: string };
+export type RouteMeta = {
+  title: string;
+  description: string;
+  h1: string;
+  /** Intro paragraph(s) for the prerendered HTML. */
+  body: string | string[];
+  /** Extra prerendered sections (real on-page content) so crawlers see the full page without JS. */
+  sections?: { heading: string; items: string[]; list?: "ul" | "ol" }[];
+  /** Prerendered call-to-action link. */
+  cta?: { href: string; label: string };
+};
 
 const artistName = (name: string) => name.replace(/\s*\(.*\)\s*$/, "");
 
@@ -34,21 +45,39 @@ export const SEO_ROUTES: Record<string, RouteMeta> = {
     description:
       "Inside Unity Tattoo on Commercial Drive: custom designs, premium inks and strict sterilization standards for a safe, comfortable tattoo experience.",
     h1: "The Shop",
-    body: "Unity Tattoo is a tattoo shop in the heart of Vancouver's Commercial Drive neighbourhood. Our artists work closely with each client to create custom designs, use only premium inks and equipment, and follow strict sterilization protocols.",
+    body: [
+      "Unity Tattoo is a premier tattoo shop located in the heart of Vancouver's vibrant Commercial Drive neighborhood. Our collective brings together some of the most talented tattoo artists in British Columbia, each with their own distinct style and artistic vision.",
+      "We believe that every tattoo tells a story. Our artists work closely with each client to understand their vision and create custom designs that are deeply personal and artistically exceptional. Whether you're looking for fine line work, traditional designs, realism, or something entirely unique, our team has the skill and creativity to bring your ideas to life.",
+      "Our shop maintains the highest standards of cleanliness and safety. We use only premium inks and equipment, and our artists follow strict sterilization protocols to ensure a safe and comfortable experience for every client.",
+    ],
+    sections: [
+      { heading: "Location", items: ["1395 Commercial Drive, Vancouver, BC Canada"] },
+      { heading: "Contact", items: ["604-423-3343 · unitytattoo@gmail.com"] },
+    ],
+    cta: { href: "/book", label: "Make an Appointment" },
   },
   "/aftercare": {
     title: "Tattoo Aftercare Instructions | Unity Tattoo Vancouver",
     description:
       "How to care for your new tattoo from Unity Tattoo in Vancouver: cleaning, healing and important tips so your tattoo heals bright and clean.",
     h1: "Tattoo Aftercare",
-    body: "Aftercare instructions and important tips for healing your new tattoo. Aftercare may vary depending on the artist — email the shop with any questions.",
+    body: "Aftercare instructions and important tips for healing your new tattoo from Unity Tattoo in Vancouver. Aftercare may vary depending on the artist. Please email the shop at unitytattoo@gmail.com if you have any questions.",
+    sections: [
+      { heading: "Aftercare Steps", list: "ol", items: AFTERCARE_STEPS },
+      { heading: "Important Tips", items: AFTERCARE_TIPS },
+    ],
   },
   "/contact": {
     title: "Contact Unity Tattoo | 1395 Commercial Drive, Vancouver",
     description:
       "Contact Unity Tattoo at 1395 Commercial Drive, Vancouver. Call 604-423-3343, email unitytattoo@gmail.com or send us a message.",
     h1: "Contact Unity Tattoo",
-    body: "Unity Tattoo, 1395 Commercial Drive, Vancouver, BC. Phone 604-423-3343. Email unitytattoo@gmail.com.",
+    body: [
+      "Have a question? We'd love to hear from you. Send us a message, call the shop or drop by Unity Tattoo on Commercial Drive in Vancouver.",
+      "Unity Tattoo, 1395 Commercial Drive, Vancouver, BC. Phone 604-423-3343. Email unitytattoo@gmail.com.",
+      "Ready to get tattooed? Use our booking request form to tell us about your idea and choose your preferred artist.",
+    ],
+    cta: { href: "/book", label: "Request a Tattoo Booking" },
   },
   "/book": {
     title: "Book a Tattoo Appointment | Unity Tattoo Vancouver",
@@ -56,22 +85,52 @@ export const SEO_ROUTES: Record<string, RouteMeta> = {
       "Request your tattoo booking at Unity Tattoo in Vancouver. Share your idea and reference photos in under a minute — we reply within 2 business days.",
     h1: "Request Your Tattoo Booking",
     body: "Tell us about your tattoo idea and upload reference photos. It takes less than a minute, and we'll get back to you within 2 business days.",
+    sections: [
+      {
+        heading: "How Booking Works",
+        list: "ol",
+        items: [
+          "Contact: let us know how to reach you.",
+          "Tattoo details: tell us about your tattoo, whether it is a cover-up, colour or black & grey, and include size, placement, style and any inspiration. Upload up to 3 reference images to help us understand your vision.",
+          "Preferences: choose your preferred artist(s) and time of day, add any inquiries or comments, and submit your request.",
+        ],
+      },
+      {
+        heading: "Choose Your Artist",
+        items: artists.map((a) => `${artistName(a.name)} — ${a.specialty}`),
+      },
+    ],
   },
   "/gift-card": {
     title: "Tattoo Gift Cards | Unity Tattoo Vancouver",
     description:
       "Give the art of ink. Unity Tattoo gift cards are the perfect gift for someone ready for their next tattoo on Vancouver's Commercial Drive.",
     h1: "Unity Tattoo Gift Cards",
-    body: "Gift the art of ink — the perfect gift for someone ready for their next tattoo.",
+    body: "Gift the art of ink — the perfect gift for someone ready for their next tattoo. Unity Tattoo gift cards are available in $50, $100, $150 and $200 amounts and can be used toward any tattoo service at our shop on Commercial Drive in Vancouver.",
+    sections: [
+      {
+        heading: "Gift Card Terms",
+        items: [
+          "Gift cards are non-refundable once purchased",
+          "Valid for 12 months from the date of purchase",
+          "Cannot be redeemed for cash",
+          "Cannot be combined with any other offers or discounts",
+          "Lost or stolen gift cards cannot be replaced",
+          "Redeemable in-shop at Unity Tattoo only (1395 Commercial Drive, Vancouver, BC)",
+          "Gift cards may be used toward any tattoo service",
+        ],
+      },
+    ],
   },
   ...Object.fromEntries(
     artists.map((a) => [
       `/artists/${a.slug}`,
       {
         title: `${artistName(a.name)} — ${a.specialty} Tattoo Artist | Unity Tattoo`,
-        description: `${artistName(a.name)} specializes in ${a.specialty.toLowerCase()} tattoos at Unity Tattoo on Commercial Drive, Vancouver. See the portfolio and book.`,
+        description: a.metaDescription,
         h1: `${a.name} — ${a.specialty}`,
         body: a.bio,
+        cta: { href: `/book?artist=${a.slug}`, label: `Book with ${artistName(a.name).split(" ")[0]}` },
       },
     ]),
   ),

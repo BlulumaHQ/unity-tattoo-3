@@ -44,13 +44,28 @@ const NAV = [
 function bodyFor(route: string) {
   const m = SEO_ROUTES[route];
   const artistList = artists
+    .filter((a) => route !== `/artists/${a.slug}`)
     .map((a) => `<li><a href="/artists/${a.slug}">${esc(a.name)}</a> — ${esc(a.specialty)}</li>`)
     .join("");
+  const paras = (Array.isArray(m.body) ? m.body : [m.body]).map((p) => `<p>${esc(p)}</p>`).join("");
+  const sections = (m.sections ?? [])
+    .map((sec) => {
+      const tag = sec.list ?? "ul";
+      const items = sec.items.length === 1 && !sec.list
+        ? `<p>${esc(sec.items[0])}</p>`
+        : `<${tag}>${sec.items.map((i) => `<li>${esc(i)}</li>`).join("")}</${tag}>`;
+      return `<h2>${esc(sec.heading)}</h2>${items}`;
+    })
+    .join("");
+  const cta = m.cta ? `<p><a href="${esc(m.cta.href)}">${esc(m.cta.label)}</a></p>` : "";
+  const isArtist = route.startsWith("/artists/");
   return [
     `<main>`,
     `<h1>${esc(m.h1)}</h1>`,
-    `<p>${esc(m.body)}</p>`,
-    route === "/" ? `<h2>Our Artists</h2><ul>${artistList}</ul>` : "",
+    paras,
+    sections,
+    cta,
+    route === "/" || isArtist ? `<h2>${isArtist ? "More Artists at Unity Tattoo" : "Our Artists"}</h2><ul>${artistList}</ul>` : "",
     `<p>${esc(SHOP.name)} · ${esc(SHOP.street)}, ${esc(SHOP.city)}, ${esc(SHOP.region)} · ${esc(SHOP.phone)} · ${esc(SHOP.email)}</p>`,
     `<nav>${NAV.map(([href, label]) => `<a href="${href}">${label}</a>`).join(" · ")}</nav>`,
     `</main>`,
@@ -85,7 +100,7 @@ export default function prerenderPlugin(): Plugin {
         const graph: object[] = [BUSINESS];
         if (route.startsWith("/artists/")) {
           const a = artists.find((x) => route === `/artists/${x.slug}`);
-          if (a) graph.push({ "@type": "Person", name: a.name.replace(/\s*\(.*\)\s*$/, ""), jobTitle: "Tattoo Artist", description: a.bio, worksFor: { "@id": `${SITE}/#business` }, url });
+          if (a) graph.push({ "@type": "Person", name: a.name.replace(/\s*\(.*\)\s*$/, ""), jobTitle: "Tattoo Artist", description: a.bio.join(" "), worksFor: { "@id": `${SITE}/#business` }, url });
         }
         const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
         html = html.replace("</head>", `    <script type="application/ld+json">${ld}</script>\n  </head>`);
