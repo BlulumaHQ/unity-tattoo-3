@@ -57,12 +57,14 @@ function bodyFor(route: string) {
       return `<h2>${esc(sec.heading)}</h2>${items}`;
     })
     .join("");
+  const ig = m.instagram ? `<p><a href="https://www.instagram.com/${esc(m.instagram)}/">Instagram: @${esc(m.instagram)}</a></p>` : "";
   const cta = m.cta ? `<p><a href="${esc(m.cta.href)}">${esc(m.cta.label)}</a></p>` : "";
   const isArtist = route.startsWith("/artists/");
   return [
     `<main>`,
     `<h1>${esc(m.h1)}</h1>`,
     paras,
+    ig,
     sections,
     cta,
     route === "/" || isArtist ? `<h2>${isArtist ? "More Artists at Unity Tattoo" : "Our Artists"}</h2><ul>${artistList}</ul>` : "",
@@ -100,7 +102,7 @@ export default function prerenderPlugin(): Plugin {
         const graph: object[] = [BUSINESS];
         if (route.startsWith("/artists/")) {
           const a = artists.find((x) => route === `/artists/${x.slug}`);
-          if (a) graph.push({ "@type": "Person", name: a.name.replace(/\s*\(.*\)\s*$/, ""), jobTitle: "Tattoo Artist", description: a.bio.join(" "), worksFor: { "@id": `${SITE}/#business` }, url });
+          if (a) graph.push({ "@type": "Person", name: a.name.replace(/\s*\(.*\)\s*$/, ""), jobTitle: "Tattoo Artist", description: a.bio.join(" "), ...(a.instagram ? { sameAs: [`https://www.instagram.com/${a.instagram}/`] } : {}), worksFor: { "@id": `${SITE}/#business` }, url });
         }
         const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
         html = html.replace("</head>", `    <script type="application/ld+json">${ld}</script>\n  </head>`);

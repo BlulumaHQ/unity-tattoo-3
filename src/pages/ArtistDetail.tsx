@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { artists } from "@/data/artists";
+import { Instagram } from "lucide-react";
 import ImageLightbox from "@/components/ImageLightbox";
 
 const ArtistDetail = () => {
@@ -45,6 +46,20 @@ const ArtistDetail = () => {
           {artist.specialty}
           {artist.isGuest && " · Guest Artist"}
         </motion.p>
+        {artist.instagram && (
+          <motion.a
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            href={`https://www.instagram.com/${artist.instagram}/`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-6"
+            style={{ fontFamily: 'var(--font-body)' }}
+          >
+            <Instagram size={16} />@{artist.instagram}
+          </motion.a>
+        )}
         {artist.bio.length > 0 && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}

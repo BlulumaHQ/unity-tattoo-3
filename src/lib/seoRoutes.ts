@@ -26,6 +26,8 @@ export type RouteMeta = {
   body: string | string[];
   /** Extra prerendered sections (real on-page content) so crawlers see the full page without JS. */
   sections?: { heading: string; items: string[]; list?: "ul" | "ol" }[];
+  /** Artist Instagram handle (prerendered as a link). */
+  instagram?: string;
   /** Prerendered call-to-action link. */
   cta?: { href: string; label: string };
 };
@@ -131,6 +133,7 @@ export const SEO_ROUTES: Record<string, RouteMeta> = {
         h1: `${a.name} — ${a.specialty}`,
         body: a.bio,
         cta: { href: `/book?artist=${a.slug}`, label: `Book with ${artistName(a.name).split(" ")[0]}` },
+        ...(a.instagram ? { instagram: a.instagram } : {}),
       },
     ]),
   ),

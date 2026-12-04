@@ -9,6 +9,7 @@ export interface Artist {
   image: string;
   gallery: string[];
   isGuest?: boolean;
+  /** Instagram handle without @ */
   instagram?: string;
   email?: string;
 }
@@ -17,6 +18,7 @@ export const artists: Artist[] = [
   {
     name: "Heather Drew",
     slug: "heather-drew",
+    instagram: "hc.drew",
     specialty: "Realism",
     bio: [
       "Heather Drew is a realism tattoo artist at Unity Tattoo on Commercial Drive in Vancouver. Her work covers a wide range: refined micro tattoos, life-like animal and pet portraits, and subjects with just the right dose of the strange and disturbing.",
@@ -43,6 +45,7 @@ export const artists: Artist[] = [
   {
     name: "Paige McGrath",
     slug: "paige-mcgrath",
+    instagram: "decopaige",
     specialty: "Neo-traditional & non-traditional",
     bio: [
       "Paige McGrath tattoos neo-traditional and non-traditional work at Unity Tattoo in Vancouver, with a particular fondness for bright, poppy colours and high-contrast designs.",
@@ -69,6 +72,7 @@ export const artists: Artist[] = [
   {
     name: "Bronson Ramos",
     slug: "bronson-ramos",
+    instagram: "brawnsoone_tattoo",
     specialty: "Cursed neo-traditional",
     bio: [
       "Bronson Ramos describes his style as cursed neo-traditional: bold lines, bright colour schemes and a grotesque take on pop culture characters. If your idea is a familiar character made weird, creepy or funny, Bronson is the artist for it at Unity Tattoo in Vancouver.",
@@ -95,6 +99,7 @@ export const artists: Artist[] = [
   {
     name: "Jesse Kvarnstrom",
     slug: "jesse-kvarnstrom",
+    instagram: "pokedbyjesse",
     specialty: "Neo-traditional & traditional",
     bio: [
       "Jesse Kvarnstrom is a tattoo artist at Unity Tattoo in Vancouver whose work blends traditional and new school styles. He draws on American traditional, neo-traditional and new school influences and brings his own twist to each design.",
@@ -121,6 +126,7 @@ export const artists: Artist[] = [
   {
     name: "Soodie Yang",
     slug: "soodie-yang",
+    instagram: "soodie_tattoo",
     specialty: "Black and grey realism & fine line",
     bio: [
       "Soodie Yang is a black and grey realism and fine line tattoo artist at Unity Tattoo in Vancouver. Her work is inspired by classical statues and the beauty of the human form, which she translates into detailed, realistic tattoos.",
@@ -147,6 +153,7 @@ export const artists: Artist[] = [
   {
     name: "Brianne Thorne",
     slug: "brianne-thorne",
+    instagram: "blt.tattoos",
     specialty: "Neo-traditional & neo-Japanese",
     bio: [
       "Brianne Thorne is a multi-style tattoo artist at Unity Tattoo in Vancouver, with a special interest in illustrative neo-traditional and neo-Japanese design. With 8 years of experience in the trade, she is best known for her full colour anime and pop culture tattoos.",
@@ -173,6 +180,7 @@ export const artists: Artist[] = [
   {
     name: "Atisha Rainey",
     slug: "atisha-rainey",
+    instagram: "atisha.jpeg",
     specialty: "Neo-traditional & illustrative",
     bio: [
       "Atisha Rainey is an illustrative tattoo artist at Unity Tattoo in Vancouver, known for a strong illustrative skill set that blends several styles. She brings in Art Nouveau influences for an elegant, flowing look, and gothic elements for stark, contrasting visuals.",
@@ -199,6 +207,7 @@ export const artists: Artist[] = [
   {
     name: "Seth Zuiev",
     slug: "seth-zuiev",
+    instagram: "obisethkenobi",
     specialty: "Neo-traditional",
     bio: [
       "Originally from Kyiv, Ukraine, Seth Zuiev is now based in Vancouver and has been tattooing for the past 11 years, specializing in neo-traditional tattoos at Unity Tattoo on Commercial Drive.",
@@ -226,6 +235,7 @@ export const artists: Artist[] = [
   {
     name: "Jordyn Bishop",
     slug: "jordyn-bishop",
+    instagram: "regularink",
     specialty: "Neo-traditional",
     bio: [
       "Jordyn Bishop is a junior tattoo artist at Unity Tattoo in Vancouver, focused on neo-traditional design and all things whimsical and fantasy-inspired. She is especially fond of illustrative, character-driven work with feminine elements and bold yet soft colour palettes.",
