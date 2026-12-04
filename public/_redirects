@@ -1,1 +1,13 @@
+# Old-site URLs (reported as Soft 404 in Search Console) → real pages
+/home                 /                              301
+/home.html            /                              301
+/heatherdrew          /artists/heather-drew          301
+/paigemcgrath         /artists/paige-mcgrath         301
+/bronsonramos         /artists/bronson-ramos         301
+/jessekvarnstrom      /artists/jesse-kvarnstrom      301
+/soodieyang           /artists/soodie-yang           301
+/briannethorne        /artists/brianne-thorne        301
+/atisharainey         /artists/atisha-rainey         301
+/jordynbishop         /artists/jordyn-bishop         301
+
 /*    /index.html   200
