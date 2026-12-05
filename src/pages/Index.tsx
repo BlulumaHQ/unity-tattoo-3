@@ -295,7 +295,7 @@ const Index = () => {
             Recent Work
           </motion.h2>
           {/* @ts-ignore */}
-          <behold-widget feed-id="aSEpgedpptorBzJbzqY3"></behold-widget>
+          <behold-widget feed-id="oylmq7Tzm6IOgpNMzz56"></behold-widget>
         </div>
       </section>
 
