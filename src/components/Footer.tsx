@@ -32,7 +32,7 @@ const Footer = () => {
           <div className="max-w-3xl">
             <span className={label} style={{ color: teal, fontFamily: "var(--font-body)" }}>Commercial Drive · Since 2011</span>
             <p className="text-4xl sm:text-5xl md:text-6xl leading-[1] text-white" style={{ fontFamily: "var(--font-heading)" }}>
-              Eight artists. Every style.<br className="hidden sm:block" />{" "}
+              Nine artists. Every style.<br className="hidden sm:block" />{" "}
               <span className="italic" style={{ color: teal }}>One</span> shop on the Drive.
             </p>
           </div>
