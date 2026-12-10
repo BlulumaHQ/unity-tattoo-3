@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Star, ArrowRight, MapPin, Phone } from "lucide-react";
 import { artists } from "@/data/artists";
 import HeroSlider from "@/components/HeroSlider";
+import { HOME_FAQ } from "@/data/faq";
 
 const allRecentWorkImages = [
   "/images/portfolio/tattoo-snake-bg-vancouver.webp",
@@ -354,6 +355,26 @@ const Index = () => {
                 <span className="text-sm" style={{ fontFamily: "var(--font-body)" }}>604-423-3343</span>
               </div>
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════
+          SECTION 5B — FAQ
+      ═══════════════════════════════════════════ */}
+      <section className="py-20 md:py-28">
+        <div className="container mx-auto px-4 max-w-3xl">
+          <h2 className="section-heading mb-10">Frequently Asked Questions</h2>
+          <div className="divide-y divide-border border-y border-border">
+            {HOME_FAQ.map((f) => (
+              <details key={f.q} className="group py-5">
+                <summary className="cursor-pointer list-none flex items-center justify-between gap-4 text-lg" style={{ fontFamily: "var(--font-heading)" }}>
+                  {f.q}
+                  <span aria-hidden="true" className="text-muted-foreground transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-3 text-muted-foreground leading-relaxed" style={{ fontFamily: "var(--font-body)" }}>{f.a}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>

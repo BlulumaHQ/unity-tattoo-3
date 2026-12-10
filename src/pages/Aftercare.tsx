@@ -14,7 +14,7 @@ const Aftercare = () => {
           transition={{ duration: 0.6 }}
           className="section-heading mb-16"
         >
-          Aftercare
+          Tattoo Aftercare
         </motion.h1>
 
         <div className="space-y-8 mb-16">

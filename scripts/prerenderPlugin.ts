@@ -7,6 +7,7 @@ import path from "node:path";
 import type { Plugin, ResolvedConfig } from "vite";
 import { SEO_ROUTES, SHOP, SITE } from "../src/lib/seoRoutes";
 import { artists } from "../src/data/artists";
+import { HOME_FAQ } from "../src/data/faq";
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -67,6 +68,7 @@ function bodyFor(route: string) {
     ig,
     sections,
     cta,
+    route === "/" ? `<h2>Frequently Asked Questions</h2>${HOME_FAQ.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}` : "",
     route === "/" || isArtist ? `<h2>${isArtist ? "More Artists at Unity Tattoo" : "Our Artists"}</h2><ul>${artistList}</ul>` : "",
     `<p>${esc(SHOP.name)} · ${esc(SHOP.street)}, ${esc(SHOP.city)}, ${esc(SHOP.region)} · ${esc(SHOP.phone)} · ${esc(SHOP.email)}</p>`,
     `<nav>${NAV.map(([href, label]) => `<a href="${href}">${label}</a>`).join(" · ")}</nav>`,
@@ -100,6 +102,12 @@ export default function prerenderPlugin(): Plugin {
         html = setTag(html, /<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${url}" />`);
         html = setTag(html, /<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${url}" />`);
         const graph: object[] = [BUSINESS];
+        if (route === "/") {
+          graph.push({
+            "@type": "FAQPage",
+            mainEntity: HOME_FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          });
+        }
         if (route.startsWith("/artists/")) {
           const a = artists.find((x) => route === `/artists/${x.slug}`);
           if (a) graph.push({ "@type": "Person", name: a.name.replace(/\s*\(.*\)\s*$/, ""), jobTitle: "Tattoo Artist", description: a.bio.join(" "), ...(a.instagram ? { sameAs: [`https://www.instagram.com/${a.instagram}/`] } : {}), worksFor: { "@id": `${SITE}/#business` }, url });

@@ -38,15 +38,15 @@ export const SEO_ROUTES: Record<string, RouteMeta> = {
   "/": {
     title: "Unity Tattoo | Vancouver Tattoo Shop on Commercial Drive",
     description:
-      "Tattoo shop on Vancouver's Commercial Drive since 2011. 9 artists in fine line, realism, neo-traditional, traditional and custom designs. Book online.",
+      "East Vancouver tattoo shop on Commercial Drive since 2011. 9 artists in fine line, realism, neo-traditional, traditional and custom designs. Book online.",
     h1: "Unity Tattoo — Tattooing Vancouver Since 2011",
     body: "Located on Vancouver's iconic Commercial Drive, Unity Tattoo has been a cornerstone of East Van's creative community since 2011. Our collective of 9 talented artists brings together decades of experience across every tattoo style — from fine line realism to bold neo-traditional.",
   },
   "/the-shop": {
     title: "The Shop | Unity Tattoo, Commercial Drive Vancouver",
     description:
-      "Inside Unity Tattoo on Commercial Drive: custom designs, premium inks and strict sterilization standards for a safe, comfortable tattoo experience.",
-    h1: "The Shop",
+      "Inside Unity Tattoo, a Vancouver tattoo shop on Commercial Drive: 9 tattoo artists, custom designs, premium inks and strict sterilization standards.",
+    h1: "The Shop on Commercial Drive",
     body: [
       "Unity Tattoo is a premier tattoo shop located in the heart of Vancouver's vibrant Commercial Drive neighborhood. Our collective brings together some of the most talented tattoo artists in British Columbia, each with their own distinct style and artistic vision.",
       "We believe that every tattoo tells a story. Our artists work closely with each client to understand their vision and create custom designs that are deeply personal and artistically exceptional. Whether you're looking for fine line work, traditional designs, realism, or something entirely unique, our team has the skill and creativity to bring your ideas to life.",
@@ -61,7 +61,7 @@ export const SEO_ROUTES: Record<string, RouteMeta> = {
   "/aftercare": {
     title: "Tattoo Aftercare Instructions | Unity Tattoo Vancouver",
     description:
-      "How to care for your new tattoo from Unity Tattoo in Vancouver: cleaning, healing and important tips so your tattoo heals bright and clean.",
+      "Tattoo aftercare from Unity Tattoo in Vancouver: how to clean your new tattoo, what to expect while it heals and tips so it heals bright and clean.",
     h1: "Tattoo Aftercare",
     body: "Aftercare instructions and important tips for healing your new tattoo from Unity Tattoo in Vancouver. Aftercare may vary depending on the artist. Please email the shop at unitytattoo@gmail.com if you have any questions.",
     sections: [
