@@ -38,7 +38,7 @@ export const SEO_ROUTES: Record<string, RouteMeta> = {
   "/": {
     title: "Unity Tattoo | Vancouver Tattoo Shop on Commercial Drive",
     description:
-      "East Vancouver tattoo shop on Commercial Drive since 2011. 9 artists in fine line, realism, neo-traditional, traditional and custom designs. Book online.",
+      "East Vancouver tattoo shop on Commercial Drive since 2011. Nine artists in fine line, realism, neo-traditional and custom tattoos. Book online.",
     h1: "Unity Tattoo — Tattooing Vancouver Since 2011",
     body: "Located on Vancouver's iconic Commercial Drive, Unity Tattoo has been a cornerstone of East Van's creative community since 2011. Our collective of 9 talented artists brings together decades of experience across every tattoo style — from fine line realism to bold neo-traditional.",
   },
