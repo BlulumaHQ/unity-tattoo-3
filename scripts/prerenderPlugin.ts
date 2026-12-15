@@ -8,6 +8,7 @@ import type { Plugin, ResolvedConfig } from "vite";
 import { SEO_ROUTES, SHOP, SITE } from "../src/lib/seoRoutes";
 import { artists } from "../src/data/artists";
 import { HOME_FAQ } from "../src/data/faq";
+import { FINE_LINE_FAQ, FINE_LINE_PATH, FINE_LINE_WORK } from "../src/data/fineLine";
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -27,6 +28,7 @@ const BUSINESS = {
     streetAddress: SHOP.street,
     addressLocality: SHOP.city,
     addressRegion: SHOP.region,
+    postalCode: SHOP.postalCode,
     addressCountry: SHOP.country,
   },
   sameAs: [SHOP.instagram],
@@ -39,6 +41,7 @@ const NAV = [
   ["/book", "Book an Appointment"],
   ["/aftercare", "Aftercare"],
   ["/gift-card", "Gift Cards"],
+  ["/fine-line-tattoo-vancouver", "Fine Line Tattoos"],
   ["/contact", "Contact"],
 ];
 
@@ -108,6 +111,12 @@ export default function prerenderPlugin(): Plugin {
             mainEntity: HOME_FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
           });
         }
+        if (route === FINE_LINE_PATH) {
+          graph.push({
+            "@type": "FAQPage",
+            mainEntity: FINE_LINE_FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          });
+        }
         if (route.startsWith("/artists/")) {
           const a = artists.find((x) => route === `/artists/${x.slug}`);
           if (a) graph.push({ "@type": "Person", name: a.name.replace(/\s*\(.*\)\s*$/, ""), jobTitle: "Tattoo Artist", description: a.bio.join(" "), ...(a.instagram ? { sameAs: [`https://www.instagram.com/${a.instagram}/`] } : {}), worksFor: { "@id": `${SITE}/#business` }, url });
@@ -127,6 +136,7 @@ export default function prerenderPlugin(): Plugin {
       const imagesFor = (r: string): string[] => {
         if (r === "/") return [...shopImgs, ...artists.map((a) => a.image)];
         if (r === "/the-shop") return shopImgs;
+        if (r === FINE_LINE_PATH) return FINE_LINE_WORK.map((w) => w.src);
         if (r === "/artists") return artists.map((a) => a.image);
         const a = artists.find((x) => r === `/artists/${x.slug}`);
         return a ? [a.image, ...a.gallery] : [];

@@ -17,6 +17,7 @@ const links = [
   { label: "The Shop", path: "/the-shop" },
   { label: "Aftercare", path: "/aftercare" },
   { label: "Gift Cards", path: "/gift-card" },
+  { label: "Fine Line Tattoos", path: "/fine-line-tattoo-vancouver" },
   { label: "Contact", path: "/contact" },
 ];
 

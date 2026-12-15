@@ -13,6 +13,7 @@ import Contact from "./pages/Contact";
 import Book from "./pages/Book";
 import Waiver from "./pages/Waiver";
 import GiftCard from "./pages/GiftCard";
+import FineLine from "./pages/FineLine";
 import NotFound from "./pages/NotFound";
 import RouteHead from "./components/RouteHead";
 
@@ -46,6 +47,7 @@ const App = () => (
               <Route path="/book" element={<Book />} />
               <Route path="/waiver" element={<Waiver />} />
               <Route path="/gift-card" element={<GiftCard />} />
+              <Route path="/fine-line-tattoo-vancouver" element={<FineLine />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Layout>

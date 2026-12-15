@@ -3,6 +3,7 @@
 // runtime by RouteHead, so both stay in sync. Keep free of "@/..." imports.
 import { artists } from "../data/artists";
 import { AFTERCARE_STEPS, AFTERCARE_TIPS } from "../data/aftercare";
+import { FINE_LINE_ARTISTS, FINE_LINE_FAQ, FINE_LINE_INTRO, FINE_LINE_PATH } from "../data/fineLine";
 
 export const SITE = "https://unity-tattoo.com";
 
@@ -11,6 +12,7 @@ export const SHOP = {
   street: "1395 Commercial Drive",
   city: "Vancouver",
   region: "BC",
+  postalCode: "V5L 3X6",
   country: "CA",
   phone: "604-423-3343",
   email: "unitytattoo@gmail.com",
@@ -123,6 +125,18 @@ export const SEO_ROUTES: Record<string, RouteMeta> = {
         ],
       },
     ],
+  },
+  [FINE_LINE_PATH]: {
+    title: "Fine Line Tattoos Vancouver | Unity Tattoo, Commercial Drive",
+    description:
+      "Fine line tattoos in Vancouver by Soodie Yang and Jesse Kvarnstrom at Unity Tattoo on Commercial Drive. Custom botanicals, figures and small designs.",
+    h1: "Fine Line Tattoos in Vancouver",
+    body: FINE_LINE_INTRO,
+    sections: [
+      { heading: "Fine Line Artists at Unity", items: FINE_LINE_ARTISTS.map((a) => `${a.name}: ${a.text}`) },
+      { heading: "Fine Line Tattoo Questions", items: FINE_LINE_FAQ.map((f) => `${f.q} ${f.a}`) },
+    ],
+    cta: { href: "/book", label: "Book a Fine Line Tattoo" },
   },
   ...Object.fromEntries(
     artists.map((a) => [
