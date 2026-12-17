@@ -17,6 +17,9 @@ export const SHOP = {
   phone: "604-423-3343",
   email: "unitytattoo@gmail.com",
   instagram: "https://www.instagram.com/unity_tattoo",
+  facebook: "https://www.facebook.com/unitytattoo",
+  yelp: "https://www.yelp.ca/biz/unity-tattoo-vancouver-4",
+  threads: "https://www.threads.com/@unitytattoovancouver",
   since: 2011,
 };
 
@@ -40,7 +43,7 @@ export const SEO_ROUTES: Record<string, RouteMeta> = {
   "/": {
     title: "Unity Tattoo | Vancouver Tattoo Shop on Commercial Drive",
     description:
-      "East Vancouver tattoo shop on Commercial Drive since 2011. 9 artists in fine line, realism, neo-traditional, traditional and custom designs. Book online.",
+      "Tattoo shop on Commercial Drive, East Vancouver, since 2011. 9 artists: fine line, realism, neo-traditional, custom. Book online, gift cards, aftercare.",
     h1: "Unity Tattoo — Tattooing Vancouver Since 2011",
     body: "Located on Vancouver's iconic Commercial Drive, Unity Tattoo has been a cornerstone of East Van's creative community since 2011. Our collective of 9 talented artists brings together decades of experience across every tattoo style — from fine line realism to bold neo-traditional.",
   },

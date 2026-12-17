@@ -373,6 +373,11 @@ const Index = () => {
                   <span aria-hidden="true" className="text-muted-foreground transition-transform group-open:rotate-45">+</span>
                 </summary>
                 <p className="mt-3 text-muted-foreground leading-relaxed" style={{ fontFamily: "var(--font-body)" }}>{f.a}</p>
+                {f.link && (
+                  <Link to={f.link.href} className="mt-2 inline-block text-sm underline underline-offset-4 text-muted-foreground hover:text-foreground transition-colors" style={{ fontFamily: "var(--font-body)" }}>
+                    {f.link.label} →
+                  </Link>
+                )}
               </details>
             ))}
           </div>

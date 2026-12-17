@@ -31,8 +31,11 @@ const BUSINESS = {
     postalCode: SHOP.postalCode,
     addressCountry: SHOP.country,
   },
-  sameAs: [SHOP.instagram],
-  image: `${SITE}/unity-tattoo-app-logo-3.png`,
+  description: SEO_ROUTES["/"].description,
+  areaServed: { "@type": "City", name: "Vancouver, BC" },
+  sameAs: [SHOP.instagram, SHOP.facebook, SHOP.threads, SHOP.yelp],
+  image: `${SITE}/images/unity-tattoo-vancouver-storefront.webp`,
+  logo: `${SITE}/unity-tattoo-app-logo-3.png`,
 };
 
 const NAV = [
@@ -71,7 +74,7 @@ function bodyFor(route: string) {
     ig,
     sections,
     cta,
-    route === "/" ? `<h2>Frequently Asked Questions</h2>${HOME_FAQ.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}` : "",
+    route === "/" ? `<h2>Frequently Asked Questions</h2>${HOME_FAQ.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>${f.link ? `<p><a href="${f.link.href}">${esc(f.link.label)}</a></p>` : ""}`).join("")}` : "",
     route === "/" || isArtist ? `<h2>${isArtist ? "More Artists at Unity Tattoo" : "Our Artists"}</h2><ul>${artistList}</ul>` : "",
     `<p>${esc(SHOP.name)} · ${esc(SHOP.street)}, ${esc(SHOP.city)}, ${esc(SHOP.region)} · ${esc(SHOP.phone)} · ${esc(SHOP.email)}</p>`,
     `<nav>${NAV.map(([href, label]) => `<a href="${href}">${label}</a>`).join(" · ")}</nav>`,
