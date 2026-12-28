@@ -1,0 +1,5 @@
+# Same fallback as before, moved out of public/_redirects because Cloudflare rejects a catch-all there.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
