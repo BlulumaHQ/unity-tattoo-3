@@ -454,7 +454,7 @@ const Index = () => {
                 style={{ fontFamily: "var(--font-body)" }}
               >
                 <MapPin size={14} />
-                1395 Commercial Drive &nbsp;·&nbsp; Vancouver, BC Canada
+                1395 Commercial Drive &nbsp;·&nbsp; Vancouver, BC V5L 3X6
               </p>
             </motion.div>
           </div>

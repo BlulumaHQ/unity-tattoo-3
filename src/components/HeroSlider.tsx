@@ -33,7 +33,7 @@ const slides: Slide[] = [
     key: "shop",
     eyebrow: "9 experienced artists on Commercial Drive. Every style, done well.",
     title: "Tattooing Vancouver Since 2011",
-    sub: "1395 Commercial Drive · Vancouver, BC",
+    sub: "1395 Commercial Drive · Vancouver, BC V5L 3X6",
     image: "/images/unity-tattoo-vancouver-storefront.webp",
     alt: "Unity Tattoo shop in Vancouver",
     primary: { label: "Book an Appointment", to: "/book" },

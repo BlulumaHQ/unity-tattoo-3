@@ -43,14 +43,14 @@ export const SEO_ROUTES: Record<string, RouteMeta> = {
   "/": {
     title: "Unity Tattoo | Vancouver Tattoo Shop on Commercial Drive",
     description:
-      "Tattoo shop on Commercial Drive, East Vancouver, since 2011. 9 artists: fine line, realism, neo-traditional, custom. Book online, gift cards, aftercare.",
+      "Vancouver tattoo shop at 1395 Commercial Drive since 2011. 9 artists: fine line, realism, neo-traditional, custom. Book online, gift cards, aftercare.",
     h1: "Unity Tattoo — Tattooing Vancouver Since 2011",
     body: "Located on Vancouver's iconic Commercial Drive, Unity Tattoo has been a cornerstone of East Van's creative community since 2011. Our collective of 9 talented artists brings together decades of experience across every tattoo style — from fine line realism to bold neo-traditional.",
   },
   "/the-shop": {
     title: "The Shop | Unity Tattoo, Commercial Drive Vancouver",
     description:
-      "Inside Unity Tattoo, a Vancouver tattoo shop on Commercial Drive: 9 tattoo artists, custom designs, premium inks and strict sterilization standards.",
+      "Inside Unity Tattoo, 1395 Commercial Drive, Vancouver BC V5L 3X6: 9 tattoo artists, custom designs, premium inks and strict sterilization standards.",
     h1: "The Shop on Commercial Drive",
     body: [
       "Unity Tattoo is a premier tattoo shop located in the heart of Vancouver's vibrant Commercial Drive neighborhood. Our collective brings together some of the most talented tattoo artists in British Columbia, each with their own distinct style and artistic vision.",
@@ -58,7 +58,7 @@ export const SEO_ROUTES: Record<string, RouteMeta> = {
       "Our shop maintains the highest standards of cleanliness and safety. We use only premium inks and equipment, and our artists follow strict sterilization protocols to ensure a safe and comfortable experience for every client.",
     ],
     sections: [
-      { heading: "Location", items: ["1395 Commercial Drive, Vancouver, BC Canada"] },
+      { heading: "Location", items: ["1395 Commercial Drive, Vancouver, BC V5L 3X6, Canada"] },
       { heading: "Contact", items: ["604-423-3343 · unitytattoo@gmail.com"] },
     ],
     cta: { href: "/book", label: "Make an Appointment" },
@@ -77,11 +77,11 @@ export const SEO_ROUTES: Record<string, RouteMeta> = {
   "/contact": {
     title: "Contact Unity Tattoo | 1395 Commercial Drive, Vancouver",
     description:
-      "Contact Unity Tattoo at 1395 Commercial Drive, Vancouver. Call 604-423-3343, email unitytattoo@gmail.com or send us a message.",
+      "Contact Unity Tattoo, tattoo shop at 1395 Commercial Drive, Vancouver, BC V5L 3X6. Call 604-423-3343, email unitytattoo@gmail.com or send a message.",
     h1: "Contact Unity Tattoo",
     body: [
       "Have a question? We'd love to hear from you. Send us a message, call the shop or drop by Unity Tattoo on Commercial Drive in Vancouver.",
-      "Unity Tattoo, 1395 Commercial Drive, Vancouver, BC. Phone 604-423-3343. Email unitytattoo@gmail.com.",
+      "Unity Tattoo, 1395 Commercial Drive, Vancouver, BC V5L 3X6. Phone 604-423-3343. Email unitytattoo@gmail.com.",
       "Ready to get tattooed? Use our booking request form to tell us about your idea and choose your preferred artist.",
     ],
     cta: { href: "/book", label: "Request a Tattoo Booking" },
