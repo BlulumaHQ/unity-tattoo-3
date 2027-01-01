@@ -52,7 +52,7 @@ const TheShop = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
               <h3 className="text-xl font-serif mb-4">Location</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">1395 Commercial Drive<br />Vancouver, BC Canada</p>
+              <p className="text-muted-foreground text-sm leading-relaxed">1395 Commercial Drive<br />Vancouver, BC V5L 3X6</p>
             </motion.div>
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.1 }}>
               <h3 className="text-xl font-serif mb-4">Contact</h3>

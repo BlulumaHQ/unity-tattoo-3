@@ -58,7 +58,7 @@ const Contact = () => {
   };
 
   const contactInfo = [
-    { icon: MapPin, text: "1395 Commercial Drive, Vancouver, BC" },
+    { icon: MapPin, text: "1395 Commercial Drive, Vancouver, BC V5L 3X6" },
     { icon: Phone, text: "604.423.3343" },
     { icon: Mail, text: "unitytattoo@gmail.com" },
   ];
