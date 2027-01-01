@@ -119,7 +119,6 @@ export const SEO_ROUTES: Record<string, RouteMeta> = {
         heading: "Gift Card Terms",
         items: [
           "Gift cards are non-refundable once purchased",
-          "Valid for 12 months from the date of purchase",
           "Cannot be redeemed for cash",
           "Cannot be combined with any other offers or discounts",
           "Lost or stolen gift cards cannot be replaced",

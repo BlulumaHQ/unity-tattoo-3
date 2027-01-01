@@ -16,7 +16,6 @@ const giftCards = [
 
 const terms = [
   "Gift cards are non-refundable once purchased",
-  "Valid for 12 months from the date of purchase",
   "Cannot be redeemed for cash",
   "Cannot be combined with any other offers or discounts",
   "Lost or stolen gift cards cannot be replaced",
@@ -86,14 +85,18 @@ const GiftCard = () => {
                   <Button
                     className="w-full tracking-[0.15em] uppercase text-xs font-semibold py-5"
                     style={{ backgroundColor: "hsl(var(--brand-green))", fontFamily: "var(--font-body)" }}
-                    onClick={() => {}}
+                    asChild
                   >
-                    Buy Now
+                    <a href={`mailto:unitytattoo@gmail.com?subject=${encodeURIComponent(`Gift card: $${card.amount}`)}`}>Contact Us to Buy</a>
                   </Button>
                 </div>
               </motion.div>
             ))}
           </div>
+          <p className="text-center text-muted-foreground text-sm mt-10" style={{ fontFamily: "var(--font-body)" }}>
+            Gift cards are sold by the shop. Email us the amount you would like, or call{" "}
+            <a href="tel:6044233343" className="text-foreground underline underline-offset-4">604-423-3343</a>.
+          </p>
         </div>
       </section>
 

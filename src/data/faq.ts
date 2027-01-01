@@ -19,7 +19,7 @@ export const HOME_FAQ: { q: string; a: string; link?: { href: string; label: str
   {
     q: "Does Unity Tattoo sell gift cards?",
     a: "Yes. Unity Tattoo gift cards come in $50, $100, $150 and $200 amounts and can be used toward any tattoo service at the shop on Commercial Drive.",
-    link: { href: "/gift-card", label: "Buy a tattoo gift card" },
+    link: { href: "/gift-card", label: "See our gift cards" },
   },
   {
     q: "How do I take care of a new tattoo?",
