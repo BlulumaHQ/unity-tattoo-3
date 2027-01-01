@@ -122,7 +122,7 @@ const Footer = () => {
       <div className="relative border-t border-white/10 py-4 bg-[hsl(0_0%_5%)]">
         <p className="text-center text-[11px] text-white/30 tracking-wide">
           © {new Date().getFullYear()} Unity Tattoo | Web Design by{" "}
-          <a href="https://sonykundesign.com" target="_blank" rel="noopener noreferrer" className="hover:text-white/60 transition-colors">Sonykun Design</a>
+          <a href="https://sonykundesign.com" target="_blank" rel="nofollow noopener noreferrer" className="hover:text-white/60 transition-colors">Sonykun Design</a>
         </p>
       </div>
     </footer>
