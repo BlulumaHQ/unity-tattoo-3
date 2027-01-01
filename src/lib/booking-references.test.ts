@@ -78,7 +78,7 @@ describe("booking reference safety", () => {
     await uploadBookingReferences([file], cache);
     expect(storage.upload).toHaveBeenCalledTimes(1);
     expect(storage.createSignedUrl).toHaveBeenCalledTimes(2);
-    expect(storage.createSignedUrl).toHaveBeenCalledWith("synthetic.png", 604800);
+    expect(storage.createSignedUrl).toHaveBeenCalledWith("synthetic.png", 7776000);
     expect(storage.upload.mock.calls[0][0]).not.toContain(file.name);
   });
 

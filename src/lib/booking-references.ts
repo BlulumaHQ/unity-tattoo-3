@@ -1,7 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 
 export const MAX_REFERENCE_IMAGES = 3;
-export const REFERENCE_LINK_LIFETIME_SECONDS = 365 * 24 * 60 * 60;
+export const REFERENCE_LINK_LIFETIME_SECONDS = 90 * 24 * 60 * 60;
 const BUCKET = "booking-references";
 export const STORAGE_CHECK_TIMEOUT_MS = 12000;
 
@@ -62,7 +62,7 @@ export function referenceEmailFields(links: string[]): Record<string, string> {
   return {
     reference_photo_count: String(links.length),
     reference_image_urls: links.length ? links.join("\n") : "None",
-    ...(links.length ? { reference_photo_link_expiry: "Links expire 7 days after this booking is sent." } : {}),
+    ...(links.length ? { reference_photo_link_expiry: "Links expire 90 days after this booking is sent." } : {}),
     ...Object.fromEntries(links.map((link, index) => [`reference_photo_${index + 1}`, link])),
   };
 }
