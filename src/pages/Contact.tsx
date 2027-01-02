@@ -7,7 +7,8 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { MapPin, Phone, Mail } from "lucide-react";
 
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/xzdkapwr";
+// Emailed to the shop through its own Resend account (HQ edge function site-form).
+const CONTACT_ENDPOINT = "https://uzdjwpkgldzhnoxjeyrw.supabase.co/functions/v1/site-form";
 
 const Contact = () => {
   const { toast } = useToast();
@@ -32,7 +33,7 @@ const Contact = () => {
     }
     setIsSubmitting(true);
     try {
-      const res = await fetch(FORMSPREE_ENDPOINT, {
+      const res = await fetch(CONTACT_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
